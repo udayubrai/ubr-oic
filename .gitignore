@@ -1,0 +1,12 @@
+# Never commit credentials or local secrets
+*.env
+.env*
+*credentials*
+*.pem
+*.key
+*.p12
+*.jks
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/

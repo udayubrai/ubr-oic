@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OIC Learning Tracker</title>
+<meta name="claude:search" content="A progress tracker for learning Oracle Integration Cloud Gen 3 with Oracle Fusion. You tick off a 10-week study plan, nine hands-on labs and six capstone projects, and a route of stations fills in as you go. Dark navy page with pink progress rings, like a transit line map or a course checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning tool, calm and exact
+   IDEA an integration route: each lab is a station a message passes through
+   PICTURE a line of 15 stations whose rings fill as tasks are ticked, overall % large
+   COLOUR deep sea ground, sky lines, white ink, signal pink for done
+   TYPE Hanken Grotesk 300 large + Hanken Grotesk
+   LAYOUT title + big % across top, route strip full width, then checklists in two columns; phone stacks */
+:root{color-scheme:dark;--bg:#0a2540;--panel:#0f2f50;--line:#1d4570;--ink:#f4f8fb;--mute:#a9c3d8;--sky:#8fd3ff;--pink:#ff5c8a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+h1{font-weight:300;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.lede{color:var(--mute);max-width:62ch;margin:0}
+.pct{text-align:right}
+.pct b{display:block;font-weight:300;font-size:clamp(56px,9vw,96px);line-height:1;color:var(--pink);font-variant-numeric:tabular-nums}
+.pct span{color:var(--mute);font-size:14px}
+.route{position:relative;margin-top:36px;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));row-gap:22px}
+.route::before{content:"";position:absolute;left:3%;right:3%;top:27px;height:4px;background:var(--line);border-radius:2px}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.ring{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--pink) calc(var(--p)*1%),var(--line) 0);transition:background .4s}
+.ring i{width:44px;height:44px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:15px}
+.st.done .ring i{background:var(--pink);color:var(--bg)}
+.st.proj .ring i{border:2px solid var(--sky)}
+.st small{font-size:13px;color:var(--mute);text-align:center;line-height:1.25}
+.st:focus-visible{outline:2px solid var(--sky);outline-offset:4px;border-radius:8px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:14px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--pink)}
+.legend span.p::before{background:transparent;border:2px solid var(--sky)}
+.nav{display:flex;gap:6px 18px;overflow-x:auto;padding-block:12px;border-block:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+.nav a{flex:none;color:var(--sky);text-decoration:none;font-weight:600;font-size:15px;padding:6px 0}
+.nav button{margin-left:auto}
+h2{font-weight:300;font-size:32px;line-height:1.1;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card h3{margin:0;font-size:18px;font-weight:600;display:flex;justify-content:space-between;gap:12px}
+.card h3 em{font-style:normal;color:var(--pink);font-weight:400;white-space:nowrap;font-variant-numeric:tabular-nums}
+.meta{color:var(--mute);font-size:14px;margin:2px 0 10px}
+.meta code{color:var(--sky);font-size:13px;overflow-wrap:anywhere}
+.bar{height:4px;background:var(--line);border-radius:2px;margin-bottom:10px}
+.bar div{height:100%;background:var(--pink);border-radius:2px;transition:width .3s}
+ul{list-style:none;margin:0;padding:0}
+li label{display:flex;gap:12px;align-items:flex-start;padding:7px 0;cursor:pointer;min-height:40px}
+li input{appearance:none;flex:none;width:22px;height:22px;margin:1px 0 0;border:2px solid var(--sky);border-radius:6px;display:grid;place-items:center;cursor:pointer}
+li input:checked{background:var(--pink);border-color:var(--pink)}
+li input:checked::after{content:"";width:6px;height:11px;border:solid var(--bg);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+li input:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+li input:checked+span{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--line)}
+.weeks li label span b{color:var(--sky);font-weight:600;margin-right:6px}
+button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--sky);background:transparent;color:var(--sky);cursor:pointer}
+button.solid{background:var(--sky);color:var(--bg)}
+button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.note{font-size:14px;color:var(--mute)}
+.alt{background:#081d33}
+footer{color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:reduce){.ring,.bar div{transition:none}}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.route{grid-template-columns:repeat(5,minmax(0,1fr))}.route::before{display:none}.top{grid-template-columns:minmax(0,1fr)}.pct{text-align:left}}
+@media(max-width:400px){.ring{width:50px;height:50px}.ring i{width:38px;height:38px}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>OIC Gen 3 learning route</h1>
+        <p class="lede">Ten weeks of study, nine labs and six capstone projects for Oracle Integration Cloud with Oracle Fusion. Tick tasks as you finish them; each station fills as its lab or project gets done.</p>
+      </div>
+      <div class="pct"><b id="pct">0%</b><span id="count">0 of 0 tasks</span></div>
+    </div>
+    <div class="route" id="route" aria-label="Progress by lab and project"></div>
+    <div class="legend"><span>Lab (L1–L9)</span><span class="p">Capstone project (P1–P6)</span></div>
+  </div>
+</header>
+
+<nav class="nav band" style="padding-block:10px" aria-label="Sections">
+  <a href="#plan">Study plan</a><a href="#labs">Labs</a><a href="#projects">Projects</a><a href="#repo">Portfolio repo</a>
+</nav>
+
+<section class="band" id="plan">
+  <div class="wrap">
+    <h2>Ten-week study plan</h2>
+    <p class="sub">One topic a week. Tick it when you can explain it without notes.</p>
+    <div class="card"><ul class="weeks" id="weeks"></ul></div>
+  </div>
+</section>
+
+<section class="band alt" id="labs">
+  <div class="wrap">
+    <h2>Labs</h2>
+    <p class="sub">One OIC Project per lab. The last task of each is always the export, screenshots and README.</p>
+    <div class="grid" id="labGrid"></div>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <h2>Capstone projects</h2>
+    <p class="sub">Build these after the labs. Each one combines several labs into something you can demo in an interview.</p>
+    <div class="grid" id="projGrid"></div>
+  </div>
+</section>
+
+<section class="band alt" id="repo">
+  <div class="wrap">
+    <h2>Portfolio repo</h2>
+    <p class="sub">Copy your current status as a Markdown table and paste it into the repo's README.</p>
+    <div class="tools">
+      <button class="solid" id="copyMd" type="button">Copy status as Markdown</button>
+      <button id="reset" type="button">Reset progress</button>
+      <span class="note" id="msg" role="status"></span>
+    </div>
+    <p class="note">Progress is saved in this browser only. Each person who opens this page keeps their own ticks.</p>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">Built for OIC Gen 3 and Fusion Cloud 26A. Features change every quarter, so check Oracle's release notes for new adapters and AI features.</div></footer>
+
+<script>
+{
+const WEEKS=[
+["1","OIC basics: iPaaS, Gen 3 console, Projects, roles, provisioning on OCI"],
+["2","Connections and adapters: trigger vs invoke, REST/SOAP/FTP/ATP/ERP/HCM, OAuth, connectivity agent"],
+["3","Integration styles: app-driven, scheduled, event-driven, file transfer"],
+["4","Mapper and XPath: functions, lookups, JavaScript libraries, repeating elements"],
+["5","Actions: Switch, For-Each, While, Scope, Parallel, Data Stitch, Stage File, Notification"],
+["6","Error handling: scope and global fault handlers, Throw New Fault, resubmission, tracking fields"],
+["7","Fusion inbound: FBDI via importBulkData and callback, HDL, REST create/update"],
+["8","Fusion outbound: BIP extract, HCM Extracts, business events, BICC"],
+["9","Ops and DevOps: Observability, OIC REST APIs, export/import, CI/CD, versioning"],
+["10","Gen 3 extras: Process Automation, Decisions, VBCS, B2B, File Server, RPA, AI agents"]];
+const PUB="Export project, add screenshots and README, push to GitHub";
+const LABS=[
+{id:"L1",n:"Hello OIC",p:"LAB01_HELLO_OIC",t:["Create REST trigger connection and project","Build integration: request {name} → response {greeting}","Activate and test from the test console",PUB]},
+{id:"L2",n:"Public API to CSV",p:"LAB02_PUBLIC_API",t:["Create REST invoke connection to a free API","Scheduled integration with For-Each over results","Write CSV with Stage File and check it in the activity stream",PUB]},
+{id:"L3",n:"Database integration (ATP)",p:"LAB03_ATP_DB",t:["Create Free Tier ATP and an ORDERS table","ATP adapter insert from a REST trigger","Second integration polls new rows",PUB]},
+{id:"L4",n:"Read Fusion suppliers",p:"LAB04_FUSION_QUERY",t:["Create ERP Cloud adapter connection and test it","Query suppliers via REST resource","Map to a simplified JSON response",PUB]},
+{id:"L5",n:"BIP report extract",p:"LAB05_BIP_EXTRACT",t:["Build a BIP data model and report in Fusion","Call ExternalReportWSSService from OIC","Decode base64 and write the file to the File Server",PUB]},
+{id:"L6",n:"Business event subscription",p:"LAB06_PO_EVENT",t:["Subscribe to Purchase Order Approved event","Map event payload, enrich with PO details","Send email with the Notification action",PUB]},
+{id:"L7",n:"FBDI AP invoice import",p:"LAB07_FBDI_AP_IMPORT",t:["Fusion setup: OIC_LAB source, user roles, test suppliers","One manual FBDI load to learn the parameters","Connections: File Server SFTP and ERP Cloud","Lookup LAB07_BU_MAP and Stage File schemas","Main flow: list → download → read → write header and lines","Zip and call importBulkData with callback on","Callback integration: success email or download ESS log","Test: 3 invoices visible in Payables with source OIC_LAB",PUB]},
+{id:"L8",n:"HDL worker load",p:"LAB08_HDL_LOAD",t:["Generate Worker.dat in HDL format","Zip and submit with the HCM adapter","Poll load status and report errors",PUB]},
+{id:"L9",n:"Error-handling drill",p:"extends LAB07",t:["Run the BAD sample file through Lab 7","Add validation rules and Throw New Fault","Scope fault handler: move to /error, write error file, alert","Resubmit a failed instance from Observability",PUB]}];
+const PROJ=[
+{id:"P1",n:"Supplier onboarding",p:"Form → approval → Fusion supplier",t:["Design the request form and approval","Integration creates the supplier via REST","End-to-end demo with screenshots",PUB]},
+{id:"P2",n:"Bank statement automation",p:"Bank SFTP → Cash Management",t:["Transform the bank file to the import format","Load into Cash Management and reconcile","Schedule and alert on failures",PUB]},
+{id:"P3",n:"AP invoice inbound API",p:"JSON → validation → AP",t:["Expose a REST API with validation and lookups","Load through FBDI with callback","Return status to the caller",PUB]},
+{id:"P4",n:"PO outbound to vendors",p:"Event → BIP → JSON or EDI",t:["Subscribe to PO approved event","Extract details with BIP","Send as JSON or EDI through B2B",PUB]},
+{id:"P5",n:"HCM delta to payroll",p:"HCM Extract → PGP → SFTP",t:["Build a delta HCM Extract","Transform and PGP-encrypt in OIC","Deliver to the payroll SFTP on a schedule",PUB]},
+{id:"P6",n:"Integration monitoring dashboard",p:"OIC REST APIs → ATP → VBCS/APEX",t:["Call OIC monitoring APIs on a schedule","Store failures in ATP","Show them in VBCS or APEX",PUB]}];
+
+const KEY="oic-tracker-v1";
+let done={};
+try{done=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){done={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tid=(g,i)=>g+"-"+i;
+const stat=g=>{const n=g.t.length,c=g.t.filter((_,i)=>done[tid(g.id,i)]).length;return{n,c,p:Math.round(c/n*100)}};
+
+const item=(id,html)=>`<li><label><input type="checkbox" id="${id}" data-k="${id}"${done[id]?" checked":""}><span>${html}</span></label></li>`;
+
+document.getElementById("weeks").innerHTML=WEEKS.map(([w,txt])=>item("W"+w,`<b>Week ${w}</b>${esc(txt)}`)).join("");
+
+const card=g=>`<article class="card" id="c-${g.id}"><h3><span>${g.id} · ${esc(g.n)}</span><em data-c="${g.id}"></em></h3>
+<div class="meta"><code>${esc(g.p)}</code></div><div class="bar"><div data-b="${g.id}"></div></div>
+<ul>${g.t.map((t,i)=>item(tid(g.id,i),esc(t))).join("")}</ul></article>`;
+document.getElementById("labGrid").innerHTML=LABS.map(card).join("");
+document.getElementById("projGrid").innerHTML=PROJ.map(card).join("");
+
+const ALL=[...LABS,...PROJ];
+document.getElementById("route").innerHTML=ALL.map(g=>`<a class="st${g.id[0]==="P"?" proj":""}" href="#c-${g.id}" data-s="${g.id}"><span class="ring"><i>${g.id}</i></span><small>${esc(g.n.split(" ").slice(0,2).join(" "))}</small></a>`).join("");
+
+const render=()=>{
+  let tot=WEEKS.length,c=WEEKS.filter(([w])=>done["W"+w]).length;
+  for(const g of ALL){
+    const s=stat(g);tot+=s.n;c+=s.c;
+    const st=document.querySelector(`[data-s="${g.id}"]`);
+    st.style.setProperty("--p",s.p);st.classList.toggle("done",s.p===100);
+    st.setAttribute("aria-label",`${g.id} ${g.n}: ${s.p}% done`);
+    document.querySelector(`[data-c="${g.id}"]`).textContent=`${s.c}/${s.n}`;
+    document.querySelector(`[data-b="${g.id}"]`).style.width=s.p+"%";
+  }
+  document.getElementById("pct").textContent=Math.round(c/tot*100)+"%";
+  document.getElementById("count").textContent=`${c} of ${tot} tasks done`;
+};
+
+document.addEventListener("change",e=>{
+  const k=e.target.dataset&&e.target.dataset.k;if(!k)return;
+  if(e.target.checked)done[k]=true;else delete done[k];
+  save();render();
+});
+
+const msg=t=>{const m=document.getElementById("msg");m.textContent=t;setTimeout(()=>{if(m.textContent===t)m.textContent=""},3000)};
+document.getElementById("copyMd").addEventListener("click",async()=>{
+  const row=g=>{const s=stat(g);return `| ${g.id} | ${g.n} | \`${g.p}\` | ${s.p===100?"✅ done":s.c?`🟡 ${s.c}/${s.n}`:"☐"} |`};
+  const md=["| # | Name | OIC Project | Status |","|---|------|-------------|--------|",...ALL.map(row)].join("\n");
+  try{await navigator.clipboard.writeText(md);msg("Copied. Paste it into README.md.")}catch(e){msg("Copy was blocked by the browser.")}
+});
+let armed=false;
+document.getElementById("reset").addEventListener("click",e=>{
+  if(!armed){armed=true;e.target.textContent="Click again to clear all ticks";setTimeout(()=>{armed=false;e.target.textContent="Reset progress"},4000);return}
+  done={};save();document.querySelectorAll("input[data-k]").forEach(i=>i.checked=false);render();armed=false;e.target.textContent="Reset progress";msg("Progress cleared.");
+});
+
+render();
+}
+</script>
+</body>
+</html>

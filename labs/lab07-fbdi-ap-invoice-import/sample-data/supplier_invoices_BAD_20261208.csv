@@ -1,0 +1,4 @@
+CompanyCode,InvoiceNumber,SupplierName,SupplierNumber,SupplierSite,InvoiceDate,Currency,InvoiceTotal,Description,LineNumber,LineAmount,LineDescription,DistributionAccount
+US01,INV-24010,Lee Supplies,1252,LEE US1,2026-12-05,USD,700.00,Total does not match lines,1,500.00,Toner,101.10.60526.121.000.000
+XX99,INV-24011,Unknown Vendor,99999,NOWHERE,2026-12-05,USD,100.00,Unknown company and supplier,1,100.00,Test,101.10.60526.121.000.000
+US01,INV-24012,Lee Supplies,1252,LEE US1,12/05/2026,USD,250.00,Wrong date format,1,250.00,Paper,101.10.60526.121.000.000

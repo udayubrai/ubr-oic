@@ -1,0 +1,5 @@
+CompanyCode,InvoiceNumber,SupplierName,SupplierNumber,SupplierSite,InvoiceDate,Currency,InvoiceTotal,Description,LineNumber,LineAmount,LineDescription,DistributionAccount
+US01,INV-24001,Lee Supplies,1252,LEE US1,2026-12-01,USD,1500.00,Office supplies November,1,1500.00,Printer paper and toner,101.10.60526.121.000.000
+US01,INV-24002,Staffing Services Inc,1253,STAFF US1,2026-12-02,USD,4200.00,Contract staffing November,1,3000.00,Contractor hours week 47,101.10.60511.121.000.000
+US01,INV-24002,Staffing Services Inc,1253,STAFF US1,2026-12-02,USD,4200.00,Contract staffing November,2,1200.00,Contractor hours week 48,101.10.60511.121.000.000
+US01,INV-24003,Lee Supplies,1252,LEE US1,2026-12-03,USD,980.50,Office furniture,1,980.50,Desk chairs (5),101.10.60526.121.000.000
